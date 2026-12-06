@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Rhodium Together – Globale Kooperations- & Status-Karte</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #070b12; color: #e6edf3; margin: 0; padding: 24px; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #1f2937; padding-bottom: 12px; margin-bottom: 18px; }
+  .brand { font-size: 25px; font-weight: 800; color: #f9fafb; letter-spacing: 0.5px; }
+  .sub { font-size: 13px; color: #9ca3af; margin-left: 10px; font-weight: 600; }
+  .badge { background: #064e3b; color: #34d399; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .card { background: #0f1623; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  h1 { font-size: 19px; margin: 0 0 6px 0; color: #f9fafb; }
+  p.lead { color: #9ca3af; font-size: 13.5px; margin: 0 0 16px 0; }
+  .map-box { position: relative; background: #080d16; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; overflow: hidden; }
+  svg { width: 100%; height: auto; display: block; }
+  .controls { display: flex; gap: 12px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .btn { background: #10b981; color: #06281e; border: none; padding: 10px 16px; border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .btn-reset { background: #1f2937; color: #e5e7eb; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .kpi { background: #131c2e; border: 1px solid #1f2937; border-radius: 8px; padding: 12px; }
+  .kpi span { display: block; font-size: 11px; color: #9ca3af; text-transform: uppercase; margin-bottom: 4px; }
+  .kpi strong { font-size: 19px; color: #f9fafb; }
+  .green { color: #34d399 !important; }
+  .red { color: #f87171 !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><span class="brand">RHODIUM TOGETHER</span><span class="sub">by Rhodium Germany · Made in Germany</span></div>
+    <div class="badge">LIVE-STATUS: KOOPERATION & LIEFERKETTEN</div>
+  </div>
+
+  <div class="card">
+    <h1>Von isolierten Krisen-Punkten zum geschlossenen grünen Verbund</h1>
+    <p class="lead">Klicken Sie auf einen Standort oder starten Sie die Schritt-für-Schritt-Aktivierung: Sobald Regionen und Wirtschaftskreisläufe an die verifizierte SHA-256-Nachweisführung angeschlossen werden, wechseln Statuspunkte von <strong>Rot</strong> (intransparent & isoliert) auf <strong>Grün</strong> (stabile Versorgung, saubere Wertschöpfung & Frühwarnung).</p>
+
+    <div class="map-box">
+      <svg viewBox="0 0 900 420" id="worldSvg">
+        <!-- Stilisierte Kontinent-Silhouetten -->
+        <path d="M90,90 L230,75 L270,145 L210,205 L130,190 Z" fill="#162033" stroke="#26344d" stroke-width="1.5"/>
+        <path d="M225,225 L295,240 L315,345 L255,385 L220,310 Z" fill="#162033" stroke="#26344d" stroke-width="1.5"/>
+        <path d="M415,75 L520,65 L535,145 L425,155 Z" fill="#162033" stroke="#26344d" stroke-width="1.5"/>
+        <path d="M425,170 L530,175 L555,315 L475,355 L420,275 Z" fill="#162033" stroke="#26344d" stroke-width="1.5"/>
+        <path d="M545,75 L770,80 L800,195 L640,225 L550,165 Z" fill="#162033" stroke="#26344d" stroke-width="1.5"/>
+        <path d="M695,275 L805,280 L815,355 L705,360 Z" fill="#162033" stroke="#26344d" stroke-width="1.5"/>
+        <g id="linksLayer"></g>
+        <g id="nodesLayer"></g>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <button class="btn" onclick="activateNext()">Nächsten Sektor auf Grün schalten</button>
+      <button class="btn" onclick="activateAll()">Gesamten Verbund auf Grün aktivieren</button>
+      <button class="btn btn-reset" onclick="resetMap()">Ausgangszustand (Phase 1)</button>
+    </div>
+
+    <div class="stats">
+      <div class="kpi">
+        <span>Verifizierte Grüne Sektoren</span>
+        <strong class="green" id="greenCount">1 / 8</strong>
+      </div>
+      <div class="kpi">
+        <span>Offene Isolierte Punkte (Rot)</span>
+        <strong class="red" id="redCount">7 / 8</strong>
+      </div>
+      <div class="kpi">
+        <span>Versorgungs- & Lieferketten-Index</span>
+        <strong id="indexVal">12,5 %</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const nodes = [
+  { id: 0, name: "Dortmund / Zentraleuropa (Anker)", x: 465, y: 112, active: true },
+  { id: 1, name: "Nordeuropa & Skandinavien", x: 485, y: 82, active: false },
+  { id: 2, name: "Nordamerika-Korridor", x: 185, y: 135, active: false },
+  { id: 3, name: "Südamerika-Ressourcen", x: 270, y: 295, active: false },
+  { id: 4, name: "West- & Zentralafrika", x: 475, y: 245, active: false },
+  { id: 5, name: "Naher Osten & Handelsroute", x: 545, y: 175, active: false },
+  { id: 6, name: "Asien-Industrie-Hub", x: 695, y: 150, active: false },
+  { id: 7, name: "Ozeanien & Pazifik-Sensoren", x: 755, y: 315, active: false }
+];
+
+function render() {
+  const linksLayer = document.getElementById('linksLayer');
+  const nodesLayer = document.getElementById('nodesLayer');
+  linksLayer.innerHTML = '';
+  nodesLayer.innerHTML = '';
+
+  const anchor = nodes[0];
+  nodes.forEach(n => {
+    if (n.id !== 0 && n.active) {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', anchor.x);
+      line.setAttribute('y1', anchor.y);
+      line.setAttribute('x2', n.x);
+      line.setAttribute('y2', n.y);
+      line.setAttribute('stroke', '#10b981');
+      line.setAttribute('stroke-width', '2');
+      line.setAttribute('stroke-dasharray', '5,4');
+      linksLayer.appendChild(line);
+    }
+  });
+
+  nodes.forEach(n => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.style.cursor = 'pointer';
+    g.onclick = () => { if (n.id !== 0) { n.active = !n.active; render(); } };
+
+    const glow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    glow.setAttribute('cx', n.x);
+    glow.setAttribute('cy', n.y);
+    glow.setAttribute('r', '14');
+    glow.setAttribute('fill', n.active ? 'rgba(16, 185, 129, 0.22)' : 'rgba(248, 113, 113, 0.22)');
+
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', n.x);
+    dot.setAttribute('cy', n.y);
+    dot.setAttribute('r', '6.5');
+    dot.setAttribute('fill', n.active ? '#10b981' : '#ef4444');
+    dot.setAttribute('stroke', '#ffffff');
+    dot.setAttribute('stroke-width', '1.5');
+
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    label.setAttribute('x', n.x);
+    label.setAttribute('y', n.y - 12);
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('fill', n.active ? '#a7f3d0' : '#fca5a5');
+    label.setAttribute('font-size', '11');
+    label.setAttribute('font-weight', '600');
+    label.textContent = n.name;
+
+    g.appendChild(glow);
+    g.appendChild(dot);
+    g.appendChild(label);
+    nodesLayer.appendChild(g);
+  });
+
+  const greens = nodes.filter(n => n.active).length;
+  const reds = nodes.length - greens;
+  document.getElementById('greenCount').innerText = greens + ' / ' + nodes.length;
+  document.getElementById('redCount').innerText = reds + ' / ' + nodes.length;
+  document.getElementById('indexVal').innerText = ((greens / nodes.length) * 100).toFixed(1).replace('.', ',') + ' %';
+}
+
+function activateNext() {
+  const next = nodes.find(n => !n.active);
+  if (next) { next.active = true; render(); }
+}
+function activateAll() {
+  nodes.forEach(n => n.active = true);
+  render();
+}
+function resetMap() {
+  nodes.forEach((n, idx) => n.active = (idx === 0));
+  render();
+}
+render();
+</script>
+</body>
+</html>
