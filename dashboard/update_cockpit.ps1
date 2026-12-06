@@ -43,7 +43,7 @@ $html = @"
   .gold { color:#fbbf24; font-weight:700; }
   .green { color:#34d399; font-weight:700; }
   .split-box { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:24px; }
-  table { width:100%; border-collapse:collapse; background:#111827; border-radius:10px; overflow:hidden; }
+  table { width:stretch; min-width:98vw; border-collapse:collapse; background:#111827; border-radius:10px; overflow:hidden; }
   th, td { padding:12px 14px; text-align:left; border-bottom:1px solid #1f2937; font-size:13px; }
   th { background:#161e2e; color:#9ca3af; font-size:11px; text-transform:uppercase; }
   .badge { background:#1e3a8a; color:#93c5fd; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:600; }
