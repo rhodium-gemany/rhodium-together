@@ -1,0 +1,17 @@
+﻿{
+    "agent_id":  "agent_antiquitaeten",
+    "bezeichnung":  "Antiquitäten \u0026 Kunst",
+    "modus":  "schlafend_auf_abruf",
+    "suchbegriffe":  [
+                         "antiquit",
+                         "kunst",
+                         "gemälde",
+                         "gemaelde",
+                         "nachlass",
+                         "skulptur",
+                         "porzellan"
+                     ],
+    "standard_provision_prozent":  10,
+    "kundengeld_durchlauf":  false,
+    "fail_safe":  "autonomer_notaus_bei_abweichung"
+}

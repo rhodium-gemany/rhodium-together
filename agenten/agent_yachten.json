@@ -1,0 +1,17 @@
+﻿{
+    "agent_id":  "agent_yachten",
+    "bezeichnung":  "Yachten \u0026 Boote",
+    "modus":  "schlafend_auf_abruf",
+    "suchbegriffe":  [
+                         "yacht",
+                         "superyacht",
+                         "katamaran",
+                         "segelboot",
+                         "motorboot",
+                         "werft",
+                         "liegeplatz"
+                     ],
+    "standard_provision_prozent":  4,
+    "kundengeld_durchlauf":  false,
+    "fail_safe":  "autonomer_notaus_bei_abweichung"
+}

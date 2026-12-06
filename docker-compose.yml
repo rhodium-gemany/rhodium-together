@@ -1,0 +1,10 @@
+﻿services:
+  rhodium-vermittlung-24-7:
+    build: .
+    container_name: rhodium-together-autonom
+    restart: unless-stopped
+    volumes:
+      - ./eingang:/app/eingang
+      - ./katalog:/app/katalog
+      - ./abrechnung:/app/abrechnung
+      - ./erledigt:/app/erledigt

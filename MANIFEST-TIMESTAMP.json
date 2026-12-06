@@ -1,0 +1,81 @@
+﻿{
+    "Projekt":  "Rhodium Together - 24/7 Autonomes Multi-Agenten-Vermittlungspaket",
+    "Siegel_Zeitstempel_UTC":  "2026-12-06T16:13:33Z",
+    "Dateien":  [
+                    {
+                        "Datei":  "docker-compose.yml",
+                        "SHA256":  "CE46F5ACB8A3846527F5D61F359FF43D46562386A17D9FE9720AE9357BE14E7A",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:13:33Z"
+                    },
+                    {
+                        "Datei":  "Dockerfile",
+                        "SHA256":  "9D9DE85863E40F832D9A7ECD21A4FACB0113F16F8717CD9329CC35254203241C",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:13:33Z"
+                    },
+                    {
+                        "Datei":  "README.md",
+                        "SHA256":  "9800BBEB42FCAE5653AD2C2A39DEDE5FCAED442EFD035DBA37DAA312FE6CBF51",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:11:27Z"
+                    },
+                    {
+                        "Datei":  "abrechnung\\VRM-20261206161237300.json",
+                        "SHA256":  "E67FBC8EC282CE36AC13819E98BB25C0B99C89095BF05BF3A96DCE3B967E07A7",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:12:37Z"
+                    },
+                    {
+                        "Datei":  "agenten\\agent_antiquitaeten.json",
+                        "SHA256":  "CCDACB7CD32D2F3F2CF64BCA465660A16C01B132EAACEF710F60D8B41001A5D6",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:11:27Z"
+                    },
+                    {
+                        "Datei":  "agenten\\agent_immobilien.json",
+                        "SHA256":  "7653C2212792B9C2CC01DA1E63AE933221D6C7B08CDC5455A2EE2FB49B7F95CB",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:11:27Z"
+                    },
+                    {
+                        "Datei":  "agenten\\agent_luxusfahrzeuge.json",
+                        "SHA256":  "D2496CBF68E7D5D70CACECC543B6916C6B3D538370B757ADB2313262AD1B5672",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:11:27Z"
+                    },
+                    {
+                        "Datei":  "agenten\\agent_oldtimer.json",
+                        "SHA256":  "FA8A6000E85460675B18E72B2E4E1DBA5710AAA7F4DC817FE8364A1F9D5C3570",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:11:27Z"
+                    },
+                    {
+                        "Datei":  "agenten\\agent_uhren.json",
+                        "SHA256":  "AF2391AE1E97DABDFD18CE9793705BBEAFBEFA4CF47488AC71568E9A3BC7E5E1",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:11:27Z"
+                    },
+                    {
+                        "Datei":  "agenten\\agent_yachten.json",
+                        "SHA256":  "986DC8631D26982D730E2013AEE65D498DF5EDD542A0CF3BE2B30DB7683EB538",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:11:27Z"
+                    },
+                    {
+                        "Datei":  "erledigt\\test_anfrage_01.txt",
+                        "SHA256":  "010FA672E16737B471373ED6672E8965DEB12A1F50F23BDE10EFA05584BA0E75",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:12:36Z"
+                    },
+                    {
+                        "Datei":  "katalog\\BESTAND.json",
+                        "SHA256":  "51BF9C169FA3D7777446940AAF183B05CE5ED80C3000F9F9342413B975C3BF0B",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:12:36Z"
+                    },
+                    {
+                        "Datei":  "router\\autonomer_waechter.ps1",
+                        "SHA256":  "CD1CBB49E5AAA11CBB92614684448D51A25226BA70FAF4C1620A830A1B26DCC3",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:12:36Z"
+                    },
+                    {
+                        "Datei":  "router\\vermittlung_router.ps1",
+                        "SHA256":  "DC80C633CDAF13A8DC33B413913C12620D44410FA18FB9EC9513345A2F944A8F",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:11:28Z"
+                    },
+                    {
+                        "Datei":  "router\\waechter_autonom.py",
+                        "SHA256":  "7589FD2459B922F68402BFC5C0C00FD453870EE06E96F50156623425869D2E5B",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:13:33Z"
+                    }
+                ]
+}

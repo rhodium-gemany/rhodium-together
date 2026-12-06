@@ -1,0 +1,17 @@
+﻿{
+    "agent_id":  "agent_oldtimer",
+    "bezeichnung":  "Oldtimer \u0026 Raritäten-Fahrzeuge",
+    "modus":  "schlafend_auf_abruf",
+    "suchbegriffe":  [
+                         "oldtimer",
+                         "klassiker",
+                         "911",
+                         "300 sl",
+                         "baujahr 19",
+                         "rarität",
+                         "raritaet"
+                     ],
+    "standard_provision_prozent":  5,
+    "kundengeld_durchlauf":  false,
+    "fail_safe":  "autonomer_notaus_bei_abweichung"
+}

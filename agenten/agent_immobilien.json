@@ -1,0 +1,18 @@
+﻿{
+    "agent_id":  "agent_immobilien",
+    "bezeichnung":  "Immobilien \u0026 Anwesen",
+    "modus":  "schlafend_auf_abruf",
+    "suchbegriffe":  [
+                         "immobilie",
+                         "villa",
+                         "anwesen",
+                         "penthouse",
+                         "grundstück",
+                         "grundstueck",
+                         "off-market",
+                         "haus"
+                     ],
+    "standard_provision_prozent":  3,
+    "kundengeld_durchlauf":  false,
+    "fail_safe":  "autonomer_notaus_bei_abweichung"
+}

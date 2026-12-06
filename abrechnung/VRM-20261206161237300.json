@@ -1,0 +1,12 @@
+﻿{
+    "vorgang_id":  "VRM-20261206161237300",
+    "zeitstempel_utc":  "2026-12-06T16:12:37Z",
+    "agent":  "agent_luxusfahrzeuge",
+    "anfrage":  "Kunde sucht sofort verfuegbaren Porsche 911 GT3",
+    "katalog_treffer":  "Porsche 911 GT3 RS (Sofort verfuegbar)",
+    "ziel_link":  "https://partner-gate.local/ref/OBJ-001",
+    "objektwert_eur":  245000,
+    "rhodium_provision_70_prozent_eur":  6002.50,
+    "status":  "AUTONOM_GEMATCHT_UND_VERSIEGELT",
+    "sha256_siegel":  "D92A615F9E93539442C877D5AB6A0D7260C02816494E6692E667B272810E41B7"
+}

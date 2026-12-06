@@ -1,0 +1,18 @@
+﻿{
+    "agent_id":  "agent_luxusfahrzeuge",
+    "bezeichnung":  "Sport- \u0026 Luxusfahrzeuge",
+    "modus":  "schlafend_auf_abruf",
+    "suchbegriffe":  [
+                         "porsche",
+                         "ferrari",
+                         "lamborghini",
+                         "bentley",
+                         "rolls",
+                         "amg",
+                         "sportwagen",
+                         "luxusauto"
+                     ],
+    "standard_provision_prozent":  3.5,
+    "kundengeld_durchlauf":  false,
+    "fail_safe":  "autonomer_notaus_bei_abweichung"
+}

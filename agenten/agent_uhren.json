@@ -1,0 +1,17 @@
+﻿{
+    "agent_id":  "agent_uhren",
+    "bezeichnung":  "Uhren \u0026 Sammlerstücke",
+    "modus":  "schlafend_auf_abruf",
+    "suchbegriffe":  [
+                         "uhr",
+                         "rolex",
+                         "patek",
+                         "audemars",
+                         "chronograph",
+                         "referenz",
+                         "sammleruhr"
+                     ],
+    "standard_provision_prozent":  6,
+    "kundengeld_durchlauf":  false,
+    "fail_safe":  "autonomer_notaus_bei_abweichung"
+}
