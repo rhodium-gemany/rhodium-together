@@ -1,0 +1,13 @@
+{
+  "vorgang_id": "VRM-20261206165326651",
+  "zeitstempel_utc": "2026-12-06T16:53:26Z",
+  "agent": "agent_uhren",
+  "fachgebiet": "Uhren & Sammlerstücke",
+  "anfrage": "Suche exklusive Luxusuhr Patek Philippe oder Rolex Daytona sofort verfuegbar",
+  "katalog_treffer": "Externe_Partner_Suche",
+  "ziel_link": "https://partner-gate.local/suche",
+  "objektwert_eur": 100000.0,
+  "rhodium_provision_70_prozent_eur": 4200.0,
+  "status": "CLOUD_24_7_GEMATCHT_UND_VERSIEGELT",
+  "sha256_siegel": "129C05DDA92FB0D80BBF01DEFAA03C851371BE1C7A537D180CC8737FD7C0C5C6"
+}
