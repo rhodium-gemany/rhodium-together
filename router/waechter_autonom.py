@@ -1,91 +1,56 @@
-﻿import os, sys, json, time, hashlib
+﻿import os, json, glob, hashlib
 from datetime import datetime, timezone
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EINGANG = os.path.join(BASE, "eingang")
-AGENTEN_DIR = os.path.join(BASE, "agenten")
-KATALOG_FILE = os.path.join(BASE, "katalog", "BESTAND.json")
 ABRECHNUNG = os.path.join(BASE, "abrechnung")
-ERLEDIGT = os.path.join(BASE, "erledigt")
+KATALOG_PATH = os.path.join(BASE, "katalog", "BESTAND.json")
 
-for d in [EINGANG, ABRECHNUNG, ERLEDIGT]:
-    os.makedirs(d, exist_ok=True)
+os.makedirs(EINGANG, exist_ok=True)
+os.makedirs(ABRECHNUNG, exist_ok=True)
 
-def load_json(path, default):
-    if not os.path.exists(path):
-        return default
-    with open(path, "r", encoding="utf-8-sig") as f:
-        return json.load(f)
+with open(KATALOG_PATH, "r", encoding="utf-8") as f:
+    katalog = json.load(f)
 
-def verarbeite_eingang():
-    treffer_anzahl = 0
-    for fname in os.listdir(EINGANG):
-        if not fname.endswith(".txt"):
-            continue
-        fpath = os.path.join(EINGANG, fname)
-        try:
-            with open(fpath, "r", encoding="utf-8-sig") as f:
-                anfrage = " ".join(f.read().split()).strip()
-            if not anfrage:
-                continue
+for datei in glob.glob(os.path.join(EINGANG, "*.txt")):
+    with open(datei, "r", encoding="utf-8") as f:
+        text = f.read().strip()
+    if not text:
+        continue
 
-            utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            treffer_agent = None
+    text_lower = text.lower()
+    treffer = None
+    for slot in katalog.get("partner_slots", []):
+        if any(w in text_lower for w in slot.get("suchbegriffe", [])):
+            treffer = slot
+            break
 
-            for af in os.listdir(AGENTEN_DIR):
-                if not af.endswith(".json"):
-                    continue
-                cfg = load_json(os.path.join(AGENTEN_DIR, af), {})
-                for key in cfg.get("suchbegriffe", []):
-                    if key.lower() in anfrage.lower():
-                        treffer_agent = cfg
-                        break
-                if treffer_agent:
-                    break
+    fachgebiet = treffer["fachgebiet"] if treffer else "Allgemeine Vermittlung"
+    partner = treffer["partner_name"] if treffer else "Offener Markt-Lead"
+    satz = float(treffer["vereinbarte_provision_prozent"]) if treffer else 2.0
 
-            if treffer_agent:
-                katalog = load_json(KATALOG_FILE, [])
-                if isinstance(katalog, dict):
-                    katalog = [katalog]
-                match = next((x for x in katalog if x.get("agent") == treffer_agent["agent_id"]), None)
-                wert = float(match["wert_eur"]) if match else 100000.0
-                prov_gesamt = round(wert * (float(treffer_agent["standard_provision_prozent"]) / 100.0), 2)
-                rhodium_netto = round(prov_gesamt * 0.70, 2)
-                vorgang_id = "VRM-" + datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")[:17]
+    # Geschaetzter Referenzwert nur aus expliziter Angabe oder 0, solange kein Abschluss vorliegt
+    objektwert = 0.0
+    provision_eur = round(objektwert * (satz / 100.0), 2)
+    utc_now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    vorgang_id = "VRM-" + datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
 
-                beleg = {
-                    "vorgang_id": vorgang_id,
-                    "zeitstempel_utc": utc,
-                    "agent": treffer_agent["agent_id"],
-                    "fachgebiet": treffer_agent["bezeichnung"],
-                    "anfrage": anfrage,
-                    "katalog_treffer": match["titel"] if match else "Externe_Partner_Suche",
-                    "ziel_link": match["partner_link"] if match else "https://partner-gate.local/suche",
-                    "objektwert_eur": wert,
-                    "rhodium_provision_70_prozent_eur": rhodium_netto,
-                    "status": "CLOUD_24_7_GEMATCHT_UND_VERSIEGELT"
-                }
-                raw = json.dumps(beleg, ensure_ascii=False, indent=2)
-                beleg["sha256_siegel"] = hashlib.sha256(raw.encode("utf-8")).hexdigest().upper()
+    beleg = {
+        "vorgang_id": vorgang_id,
+        "zeitstempel_utc": utc_now,
+        "fachgebiet": fachgebiet,
+        "partner_name": partner,
+        "anfrage_kurz": text[:80],
+        "objektwert_eur": objektwert,
+        "provisionssatz_prozent": satz,
+        "rhodium_provision_eur": provision_eur,
+        "status": "LEAD_ERFASST_OFFEN"
+    }
+    raw = json.dumps(beleg, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    beleg["sha256_siegel"] = hashlib.sha256(raw).hexdigest()
 
-                with open(os.path.join(ABRECHNUNG, f"{vorgang_id}.json"), "w", encoding="utf-8") as out:
-                    json.dump(beleg, out, ensure_ascii=False, indent=2)
+    out_path = os.path.join(ABRECHNUNG, f"{vorgang_id}.json")
+    with open(out_path, "w", encoding="utf-8") as out:
+        json.dump(beleg, out, indent=2, ensure_ascii=False)
 
-                print(f"[{utc}] MATCH -> {treffer_agent['bezeichnung']} | Provision: {rhodium_netto} EUR", flush=True)
-                treffer_anzahl += 1
-            else:
-                print(f"[{utc}] ABGEWIESEN -> Kein Fachgebiet erkannt ({fname})", flush=True)
-
-            os.replace(fpath, os.path.join(ERLEDIGT, fname))
-        except Exception as e:
-            print(f"[FAIL-SAFE] Fehler bei {fname}: {e}", flush=True)
-    return treffer_anzahl
-
-if __name__ == "__main__":
-    if "--once" in sys.argv:
-        verarbeite_eingang()
-    else:
-        print("[RHODIUM TOGETHER] 24/7 Autonomer Container-Waechter gestartet...", flush=True)
-        while True:
-            verarbeite_eingang()
-            time.sleep(2)
+    os.remove(datei)

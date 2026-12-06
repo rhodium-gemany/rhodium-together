@@ -1,42 +1,29 @@
-﻿[
+﻿{
+  "hinweis": "Individuelle Partner-Konditionen - Satz wird pro Partnervertrag hinterlegt",
+  "partner_slots": [
     {
-        "objekt_id":  "OBJ-001",
-        "agent":  "agent_luxusfahrzeuge",
-        "titel":  "Porsche 911 GT3 RS (Sofort verfuegbar)",
-        "standort":  "NRW / Partnerbestand",
-        "wert_eur":  245000,
-        "partner_link":  "https://partner-gate.local/ref/OBJ-001"
+      "id": "PARTNER-AUTO-01",
+      "fachgebiet": "Luxusfahrzeuge",
+      "suchbegriffe": ["porsche", "ferrari", "lamborghini", "gt3", "sportwagen", "auto"],
+      "partner_name": "Vertragspartner Sportwagen (Platzhalter)",
+      "vereinbarte_provision_prozent": 2.5,
+      "status": "VERHANDLUNG_OFFEN"
     },
     {
-        "objekt_id":  "OBJ-002",
-        "agent":  "agent_oldtimer",
-        "titel":  "Mercedes-Benz 300 SL Roadster (Sammlerzustand)",
-        "standort":  "Sueddeutschland",
-        "wert_eur":  1150000,
-        "partner_link":  "https://partner-gate.local/ref/OBJ-002"
+      "id": "PARTNER-UHREN-01",
+      "fachgebiet": "Uhren",
+      "suchbegriffe": ["rolex", "patek", "audemars", "luxusuhr", "daytona"],
+      "partner_name": "Vertragspartner Uhren (Platzhalter)",
+      "vereinbarte_provision_prozent": 3.0,
+      "status": "VERHANDLUNG_OFFEN"
     },
     {
-        "objekt_id":  "OBJ-003",
-        "agent":  "agent_antiquitaeten",
-        "titel":  "Meissen Porzellan-Konvolut 18. Jh. mit Expertise",
-        "standort":  "Auktionshaus-Tresor",
-        "wert_eur":  48000,
-        "partner_link":  "https://partner-gate.local/ref/OBJ-003"
-    },
-    {
-        "objekt_id":  "OBJ-004",
-        "agent":  "agent_yachten",
-        "titel":  "Riva Aquarama Spezial (Vollrestauriert)",
-        "standort":  "Mittelmeer / Werft",
-        "wert_eur":  680000,
-        "partner_link":  "https://partner-gate.local/ref/OBJ-004"
-    },
-    {
-        "objekt_id":  "OBJ-005",
-        "agent":  "agent_immobilien",
-        "titel":  "Off-Market Stadtvilla Rhein-Ruhr",
-        "standort":  "NRW",
-        "wert_eur":  1850000,
-        "partner_link":  "https://partner-gate.local/ref/OBJ-005"
+      "id": "PARTNER-IMMO-01",
+      "fachgebiet": "Immobilien",
+      "suchbegriffe": ["villa", "penthouse", "immobilie", "anwesen"],
+      "partner_name": "Vertragspartner Immobilien (Platzhalter)",
+      "vereinbarte_provision_prozent": 1.5,
+      "status": "VERHANDLUNG_OFFEN"
     }
-]
+  ]
+}
