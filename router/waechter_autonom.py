@@ -1,4 +1,4 @@
-﻿import os
+import os
 import json
 import glob
 import hashlib
@@ -18,11 +18,11 @@ os.makedirs(ERLEDIGT, exist_ok=True)
 def verarbeite_eingang():
     if not os.path.exists(KATALOG_PATH):
         return
-    with open(KATALOG_PATH, "r", encoding="utf-8") as f:
+    with open(KATALOG_PATH, "r", encoding="utf-8-sig") as f:
         katalog = json.load(f)
 
     for datei in sorted(glob.glob(os.path.join(EINGANG, "*.txt"))):
-        with open(datei, "r", encoding="utf-8") as f:
+        with open(datei, "r", encoding="utf-8-sig") as f:
             text = f.read().strip()
         if not text:
             os.remove(datei)
