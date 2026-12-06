@@ -1,6 +1,6 @@
 ﻿{
-    "Projekt":  "Rhodium Together - 24/7 Autonomes Multi-Agenten-Vermittlungspaket",
-    "Siegel_Zeitstempel_UTC":  "2026-12-06T16:13:33Z",
+    "Projekt":  "Rhodium Together - 24/7 Cloud \u0026 Multi-Agenten-Vermittlungspaket",
+    "Siegel_Zeitstempel_UTC":  "2026-12-06T16:17:15Z",
     "Dateien":  [
                     {
                         "Datei":  "docker-compose.yml",
@@ -16,6 +16,11 @@
                         "Datei":  "README.md",
                         "SHA256":  "9800BBEB42FCAE5653AD2C2A39DEDE5FCAED442EFD035DBA37DAA312FE6CBF51",
                         "LetzteAenderung_UTC":  "2026-12-06T16:11:27Z"
+                    },
+                    {
+                        "Datei":  ".github\\workflows\\autonomer_vermittler.yml",
+                        "SHA256":  "3453750028F3B77D4CE08C1608B34411700001BBDAF8B65F9A001886DC6F5940",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:17:15Z"
                     },
                     {
                         "Datei":  "abrechnung\\VRM-20261206161237300.json",
@@ -53,6 +58,11 @@
                         "LetzteAenderung_UTC":  "2026-12-06T16:11:27Z"
                     },
                     {
+                        "Datei":  "eingang\\.gitkeep",
+                        "SHA256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:17:15Z"
+                    },
+                    {
                         "Datei":  "erledigt\\test_anfrage_01.txt",
                         "SHA256":  "010FA672E16737B471373ED6672E8965DEB12A1F50F23BDE10EFA05584BA0E75",
                         "LetzteAenderung_UTC":  "2026-12-06T16:12:36Z"
@@ -74,8 +84,8 @@
                     },
                     {
                         "Datei":  "router\\waechter_autonom.py",
-                        "SHA256":  "7589FD2459B922F68402BFC5C0C00FD453870EE06E96F50156623425869D2E5B",
-                        "LetzteAenderung_UTC":  "2026-12-06T16:13:33Z"
+                        "SHA256":  "26391247521FE912C6D1E5DE53967A58BB6CC32288D12B37252193AE8907FD6E",
+                        "LetzteAenderung_UTC":  "2026-12-06T16:17:15Z"
                     }
                 ]
 }

@@ -1,4 +1,4 @@
-﻿import os, json, time, hashlib
+﻿import os, sys, json, time, hashlib
 from datetime import datetime, timezone
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,9 +17,8 @@ def load_json(path, default):
     with open(path, "r", encoding="utf-8-sig") as f:
         return json.load(f)
 
-print("[RHODIUM TOGETHER] 24/7 Autonomer Container-Waechter gestartet...", flush=True)
-
-while True:
+def verarbeite_eingang():
+    treffer_anzahl = 0
     for fname in os.listdir(EINGANG):
         if not fname.endswith(".txt"):
             continue
@@ -64,7 +63,7 @@ while True:
                     "ziel_link": match["partner_link"] if match else "https://partner-gate.local/suche",
                     "objektwert_eur": wert,
                     "rhodium_provision_70_prozent_eur": rhodium_netto,
-                    "status": "AUTONOM_24_7_GEMATCHT_UND_VERSIEGELT"
+                    "status": "CLOUD_24_7_GEMATCHT_UND_VERSIEGELT"
                 }
                 raw = json.dumps(beleg, ensure_ascii=False, indent=2)
                 beleg["sha256_siegel"] = hashlib.sha256(raw.encode("utf-8")).hexdigest().upper()
@@ -73,10 +72,20 @@ while True:
                     json.dump(beleg, out, ensure_ascii=False, indent=2)
 
                 print(f"[{utc}] MATCH -> {treffer_agent['bezeichnung']} | Provision: {rhodium_netto} EUR", flush=True)
+                treffer_anzahl += 1
             else:
                 print(f"[{utc}] ABGEWIESEN -> Kein Fachgebiet erkannt ({fname})", flush=True)
 
             os.replace(fpath, os.path.join(ERLEDIGT, fname))
         except Exception as e:
             print(f"[FAIL-SAFE] Fehler bei {fname}: {e}", flush=True)
-    time.sleep(2)
+    return treffer_anzahl
+
+if __name__ == "__main__":
+    if "--once" in sys.argv:
+        verarbeite_eingang()
+    else:
+        print("[RHODIUM TOGETHER] 24/7 Autonomer Container-Waechter gestartet...", flush=True)
+        while True:
+            verarbeite_eingang()
+            time.sleep(2)

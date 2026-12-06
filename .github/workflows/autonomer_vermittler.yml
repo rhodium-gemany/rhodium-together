@@ -1,0 +1,36 @@
+﻿name: Rhodium Together - Autonomer 24/7 Vermittler
+
+on:
+  push:
+    paths:
+      - 'eingang/**'
+      - 'katalog/**'
+      - 'agenten/**'
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vermittlung-ausfuehren:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fach-Agenten & Matching-Waechter ausfuehren
+        run: python -u router/waechter_autonom.py --once
+
+      - name: Neue Provisionsbelege & Status automatisch versiegeln und speichern
+        run: |
+          git config user.name "Rhodium Together Bot"
+          git config user.email "bot@rhodium-germany.de"
+          git add abrechnung/ erledigt/ eingang/
+          git diff --staged --quiet || (git commit -m "Autonomes Matching & SHA-256 Provisionsbeleg" && git push)
